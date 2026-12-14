@@ -1,6 +1,6 @@
-CC=gcc
+CC=cc
 OPT=3
-CC_FLAGS=-Wall -std=c11 -O$(OPT)
+CC_FLAGS=-Wall -Wextra -std=c11 -O$(OPT)
 BUILDDIR=./build
 OUTDIR=./bin
 
@@ -34,7 +34,6 @@ $(BUILDDIR)/prevwd.o: prevwd.c
 	mkdir -p $(BUILDDIR)
 	$(CC) $(CC_FLAGS) prevwd.c -o $(BUILDDIR)/prevwd.o -c
 
-
 $(BUILDDIR)/cdpd.o: cdpd.c
 	mkdir -p $(BUILDDIR)
 	$(CC) $(CC_FLAGS) cdpd.c -o $(BUILDDIR)/cdpd.o -c
@@ -42,5 +41,3 @@ $(BUILDDIR)/cdpd.o: cdpd.c
 clean:
 	rm -rf $(BUILDDIR)
 	rm -rf $(OUTDIR)
-	rm -f ./prevwd
-	rm -f ./here
