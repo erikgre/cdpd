@@ -2,9 +2,9 @@ alias cdpd='cd $(prevwd)'
 
 autoload -U add-zsh-hook
 
-write_prevwd() {
+_cdpd::write_prevwd() {
     printf "$PWD" > ~/.prevwd
 }
 
-add-zsh-hook chpwd write_prevwd
+add-zsh-hook chpwd _cdpd::write_prevwd
 
